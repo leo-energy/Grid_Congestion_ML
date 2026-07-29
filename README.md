@@ -45,17 +45,14 @@ This repository focuses on predicting grid congestion events and electricity pri
 ---
 
 ## 🛠 Repository Structure
-
+```text
 Grid_Congestion_ML/
-├── data/
-│ └── sample_congestion_data.csv # Sample data for congestion analysis
+├── data/                    # Sample data for congestion analysis
 ├── notebooks/
-│ ├── 01_correlation_analysis.ipynb # Cross‑market correlation & decoupling
-│ ├── 02_regime_detection.ipynb # Negative price & structural break detection
-│ └── 03_spike_forecasting.ipynb # Price spike prediction with SHAP
+│   ├── 01_correlation_analysis.ipynb # Cross-market correlation
+│   ├── 02_regime_detection.ipynb     # Negative price detection
+│   └── 03_spike_forecasting.ipynb    # Price spike prediction with SHAP
 ├── src/
-│ ├── data_loader.py # ENTSO‑E data ingestion
-│ ├── correlation.py # Correlation & volatility metrics
-│ └── regime_detection.py # Regime classification functions
-├── requirements.txt
+│   ├── data_loader.py       # ENTSO-E data ingestion
+│   └── correlation.py       # Correlation & volatility metrics
 └── README.md
