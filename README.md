@@ -1,55 +1,61 @@
-### `Grid_Congestion_ML/README.md`
+# Grid_Congestion_ML
 
-```markdown
-# Grid Congestion & Price Spike Prediction
+# Machine Learning for Grid Congestion & Price Spike Prediction
 
-## Overview
-This repository focuses on predicting grid congestion events and price spikes in European electricity markets, with a particular emphasis on the Netherlands (TenneT) bidding zone.
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Market Focus](https://img.shields.io/badge/Market-Netherlands_%26_Iberia-green.svg)](#)
 
-## Research Context
-Part of a doctoral program investigating digital platform innovation for Flexibility-as-a-Service (FaaS). This work addresses the operational challenge of anticipating localized grid constraints that create arbitrage opportunities for Battery Energy Storage Systems (BESS).
+---
 
-## Key Features
-- **Cross-market correlation analysis** for congestion detection
-- **Negative price regime classification**
-- **Structural break detection** (2022 energy crisis, 2025 grid incidents)
-- **SHAP-based feature attribution** for driver identification
+## 📖 Overview
 
-## Methodology
+This repository focuses on predicting grid congestion events and electricity price spikes in European wholesale markets, with a specific emphasis on the Netherlands (TenneT) bidding zone. It builds upon the cross‑market correlation and negative price detection frameworks developed in the [BESS_Flexibility_ML](https://github.com/leo-energy/BESS_Flexibility_ML) project, extending them to congestion forecasting and structural break identification.
 
-### Data Source
-- ENTSO-E Transparency Platform (2018-2025)
-- Hourly resolution
-- Three interconnected markets: NL, ES, PT
+---
 
-### Key Metrics
-| Metric | NL | ES | PT |
-|--------|----|----|-----|
-| Mean Price (EUR/MWh) | 91.39 | 79.32 | 79.79 |
-| Std Dev | 87.33 | 60.58 | 60.42 |
-| Min Price | -500.00 | -15.00 | -5.00 |
-| Negative Hours | 1,560 | — | — |
+## 🌟 Key Features
 
-### Correlation Matrix
+- **Cross‑Market Correlation Analysis**: Quantifies price decoupling (NL‑ES r = 0.702) to identify arbitrage windows.
+- **Negative Price Regime Classification**: Detects extreme negative price episodes (‑500 EUR/MWh).
+- **Structural Break Detection**: Identifies regime shifts (2022 energy crisis, 2025 grid incidents).
+- **Feature Attribution (SHAP)**: Explains drivers of price spikes and congestion patterns.
+
+---
+
+## 📊 Data Description
+
+| Attribute | Netherlands (NL) | Spain (ES) | Portugal (PT) |
+| :--- | :--- | :--- | :--- |
+| **Count** | 70,104 | 70,104 | 70,104 |
+| **Mean Price (EUR/MWh)** | 91.39 | 79.32 | 79.79 |
+| **Std Dev** | 87.33 | 60.58 | 60.42 |
+| **Min Price** | ‑500.00 | ‑15.00 | ‑5.00 |
+| **Max Price** | 872.96 | 700.00 | 651.00 |
+| **Negative Hours** | 1,560 (2.23%) | — | — |
+
+**Correlation Matrix**:
+
 | | Price_NL | Price_ES | Price_PT |
-|---|----------|----------|----------|
-| Price_NL | 1.000 | 0.702 | 0.701 |
-| Price_ES | 0.702 | 1.000 | 0.995 |
-| Price_PT | 0.701 | 0.995 | 1.000 |
+| :--- | :--- | :--- | :--- |
+| **Price_NL** | 1.000 | 0.702 | 0.701 |
+| **Price_ES** | 0.702 | 1.000 | 0.995 |
+| **Price_PT** | 0.701 | 0.995 | 1.000 |
 
-## Key Insights
+---
 
-### Price Inertia
-- Lag1_NL explains ~95% of variance
-- Short-term price persistence enables accurate forecasting
+## 🛠 Repository Structure
 
-### Negative Price Triggers
-- Nocturnal windows (00:00-05:00)
-- High renewable penetration + low demand
-- Structural surpluses from offshore wind
-
-### Policy Implications
-- Dynamic network tariffs could reward BESS charging during negative price events
-- Cross-border coordination (Iberian-North Sea) can reduce gas peaker reliance
-
-## Repository Structure
+Grid_Congestion_ML/
+├── data/
+│ └── sample_congestion_data.csv # Sample data for congestion analysis
+├── notebooks/
+│ ├── 01_correlation_analysis.ipynb # Cross‑market correlation & decoupling
+│ ├── 02_regime_detection.ipynb # Negative price & structural break detection
+│ └── 03_spike_forecasting.ipynb # Price spike prediction with SHAP
+├── src/
+│ ├── data_loader.py # ENTSO‑E data ingestion
+│ ├── correlation.py # Correlation & volatility metrics
+│ └── regime_detection.py # Regime classification functions
+├── requirements.txt
+└── README.md
