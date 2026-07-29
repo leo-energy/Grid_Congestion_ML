@@ -44,7 +44,7 @@ This repository focuses on predicting grid congestion events and electricity pri
 
 ---
 
-## 🛠 Repository Structure
+## 📂 Repository Structure
 ```text
 Grid_Congestion_ML/
 ├── data/                    # Sample data for congestion analysis
@@ -56,3 +56,51 @@ Grid_Congestion_ML/
 │   ├── data_loader.py       # ENTSO-E data ingestion
 │   └── correlation.py       # Correlation & volatility metrics
 └── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Installation
+```bash
+git clone https://github.com/leo-energy/Grid_Congestion_ML.git
+cd Grid_Congestion_ML
+pip install -r requirements.txt
+```
+---
+
+### Run Analysis
+```bash
+jupyter notebook notebooks/01_correlation_analysis.ipynb
+```
+---
+
+## 🔍 Key Insights
+Price Inertia: Lag1_NL explains ~95% of variance, enabling high‑frequency forecasting.
+
+Negative Price Triggers: Nocturnal low‑demand windows combined with high renewable output.
+
+Congestion Signals: Decoupling between NL and ES (r=0.702) indicates opportunities for cross‑border flexibility.
+
+## 📈 Future Work
+Integrate with Gaussian Process Regression for uncertainty‑aware congestion alerts.
+
+Develop real‑time dashboard for TSO/DSO congestion management.
+
+Incorporate weather forecast data to enhance predictive power.
+
+## 📚 Related Work
+BESS_Flexibility_ML – price forecasting and arbitrage optimization.
+
+Paper 3 (doctoral) – extends this to full predictive BI system.
+
+## 📄 License
+[MIT](https://opensource.org/licenses/MIT)
+
+## 📧 Contact
+Author: Leonardo Xi
+
+GitHub: [github.com/leo-energy](https://github.com/leo-energy)
+
+LinkedIn: [linkedin.com/in/leonardo-xi](https://www.linkedin.com/in/leonardo-xi/)
