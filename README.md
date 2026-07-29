@@ -1,6 +1,5 @@
 # Grid_Congestion_ML
-
-# Machine Learning for Grid Congestion & Price Spike Prediction
+### Machine Learning for Grid Congestion & Price Spike Prediction
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
